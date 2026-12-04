@@ -6,3 +6,8 @@
 
   roles:
     - role: robertdebock.dnsmasq
+      dnsmasq_srv_hosts:
+        - record: _ldap._tcp.example.com
+          destination: ldapserver.example.com
+          port: 389
+          priority: 1

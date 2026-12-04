@@ -7,3 +7,14 @@
   tasks:
     - name: Check if connection still works
       ansible.builtin.ping:
+
+    - name: Read the dnsmasq configuration
+      ansible.builtin.slurp:
+        src: /etc/dnsmasq.conf
+      register: dnsmasq_verify_conf
+
+    - name: Test if the SRV record is configured
+      ansible.builtin.assert:
+        that:
+          - "'srv-host=_ldap._tcp.example.com,ldapserver.example.com,389,1' in (dnsmasq_verify_conf.content | b64decode)"
+        quiet: true
