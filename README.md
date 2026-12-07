@@ -19,6 +19,11 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
 
   roles:
     - role: robertdebock.dnsmasq
+      dnsmasq_srv_hosts:
+        - record: _ldap._tcp.example.com
+          destination: ldapserver.example.com
+          port: 389
+          priority: 1
 ```
 
 The machine needs to be prepared. In CI this is done using [`molecule/default/prepare.yml`](https://github.com/robertdebock/ansible-role-dnsmasq/blob/master/molecule/default/prepare.yml):
