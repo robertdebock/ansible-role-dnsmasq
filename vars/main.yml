@@ -31,5 +31,6 @@ _dnsmasq_documentation_path:
   default: /usr/share/dnsmasq
   Debian: /usr/share/dnsmasq-base
   RedHat: /usr/share/dnsmasq
+  Suse: /etc/dnsmasq.d
 
 dnsmasq_documentation_path: "{{ _dnsmasq_documentation_path[ansible_facts['os_family']] | default(_dnsmasq_documentation_path['default']) }}"
