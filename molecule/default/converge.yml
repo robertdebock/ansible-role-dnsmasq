@@ -1,13 +1,30 @@
----
 - name: Converge
   hosts: all
   become: true
   gather_facts: true
-
-  roles:
-    - role: robertdebock.dnsmasq
-      dnsmasq_srv_hosts:
+  tasks:
+  - name: Converge with debug
+    block:
+    - name: Include robertdebock.dnsmasq
+      ansible.builtin.include_role:
+        name: robertdebock.dnsmasq
+      vars:
+        dnsmasq_srv_hosts:
         - record: _ldap._tcp.example.com
           destination: ldapserver.example.com
           port: 389
           priority: 1
+    rescue:
+    - name: DEBUG status
+      ansible.builtin.shell: systemctl status dnsmasq --no-pager -l 2>&1 | tail -30;
+        echo ---; journalctl -u dnsmasq --no-pager -n 60 2>&1; echo ---; dnsmasq --test;
+        ls /etc/dnsmasq.d /etc/dnsmasq.conf 2>&1 | tail -30
+      register: dbg
+      changed_when: false
+      failed_when: false
+    - name: DEBUG print
+      ansible.builtin.debug:
+        msg: '{{ dbg.stdout_lines }}'
+    - name: DEBUG fail
+      ansible.builtin.fail:
+        msg: role failed (debug branch)
