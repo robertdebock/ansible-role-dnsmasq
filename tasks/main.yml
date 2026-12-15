@@ -12,6 +12,15 @@
     name: "{{ dnsmasq_packages }}"
     state: present
 
+# The configuration includes this directory, but not every distribution creates it.
+- name: Create directory for additional configuration
+  ansible.builtin.file:
+    path: /etc/dnsmasq.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
 - name: Configure dnsmasq
   ansible.builtin.template:
     src: dnsmasq.conf.j2

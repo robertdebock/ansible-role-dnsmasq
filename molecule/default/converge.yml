@@ -17,8 +17,9 @@
     rescue:
     - name: DEBUG status
       ansible.builtin.shell: systemctl status dnsmasq --no-pager -l 2>&1 | tail -30;
-        echo ---; journalctl -u dnsmasq --no-pager -n 60 2>&1; echo ---; dnsmasq --test;
-        ls /etc/dnsmasq.d /etc/dnsmasq.conf 2>&1 | tail -30
+        echo ---; journalctl -u dnsmasq --no-pager -n 60 2>&1; echo ---; journalctl
+        -u dnsmasq --no-pager -n 15; ls -la /etc/dnsmasq.d; dnsmasq --test 2>&1 |
+        tail -30
       register: dbg
       changed_when: false
       failed_when: false
