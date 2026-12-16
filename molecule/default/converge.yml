@@ -6,6 +6,8 @@
 
   roles:
     - role: robertdebock.dnsmasq
+      # systemd-resolved listens on 127.0.0.53:53 on some distributions (Arch Linux).
+      dnsmasq_bind_interfaces: true
       dnsmasq_srv_hosts:
         - record: _ldap._tcp.example.com
           destination: ldapserver.example.com
